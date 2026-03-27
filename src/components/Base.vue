@@ -1,8 +1,24 @@
 <template>
-  <div class="baseBeverage"></div>
+  <div class="baseBeverage" :style="baseStyle"></div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed } from "vue";
+import { useBeverageStore } from "../stores/beverageStore";
+
+const beverageStore = useBeverageStore();
+
+const baseStyle = computed(() => {
+  switch (beverageStore.selectedBase.name) {
+    case "Green Tea":
+      return { background: "linear-gradient(to bottom, #dcefd3 0%, #b7d8a9 100%)" };
+    case "Black Tea":
+      return { background: "linear-gradient(to bottom, #a05a2c 0%, #6e3814 100%)" };
+    default:
+      return { background: "linear-gradient(to bottom, #7c5a43 0%, #4f3424 100%)" };
+  }
+});
+</script>
 
 <style scoped>
 .baseBeverage {

@@ -1,10 +1,33 @@
 <template>
-  <div class="froth">
-    <div v-for=" in 5" class="foam"></div>
+  <div class="froth" :style="creamerSurfaceStyle">
+    <div v-for="index in 5" :key="index" class="foam" :style="foamStyle"></div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed } from "vue";
+import { useBeverageStore } from "../stores/beverageStore";
+
+const mugColor = "#c6c6c6";
+const beverageStore = useBeverageStore();
+
+const creamerSurfaceStyle = computed(() => ({
+  background: mugColor,
+}));
+
+const foamStyle = computed(() => {
+  switch (beverageStore.selectedCreamer.name) {
+    case "Milk":
+      return { background: "#eef4fb" };
+    case "Cream":
+      return { background: "#fff4dc" };
+    case "Half & Half":
+      return { background: "#fff0c9" };
+    default:
+      return { background: "transparent" };
+  }
+});
+</script>
 <style lang="scss" scoped>
 .froth {
   overflow: visible;
@@ -12,7 +35,7 @@
   position: relative;
   height: 20%;
   width: 100%;
-  background-color: #c6c6c6;
+  background-color: transparent;
   animation: pour-tea 2s 2s forwards;
 }
 .foam {
